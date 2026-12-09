@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة الموارد والاستهلاك — الدراسات الاجتماعية للصف الرابع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&family=Pinyon+Script&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F7F7;--ink:#10333B;--ink2:#47646B;--card:#FFFFFF;--tint:#DDEEF0;--teal:#0E6E7E;--teal2:#0A5461;--orange:#B5541F;--line:#C9DFE2;--sea-red:#A6DCE4;--sea-gulf:#B3D4EE;--land:#EFE3CB;--land2:#DCCBA6;--ok:#1E7B4F;--bad:#A8342B;--shadow:0 6px 22px rgba(14,110,126,.10);--hd:"Noto Kufi Arabic","Noto Naskh Arabic",system-ui,sans-serif;--bd:"Noto Naskh Arabic","Noto Kufi Arabic",system-ui,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1A1F;--ink:#E3F1F2;--ink2:#9CB8BD;--card:#12292F;--tint:#163640;--teal:#5FC3D2;--teal2:#8ED8E3;--orange:#B5541F;--line:#24464F;--sea-red:#14515E;--sea-gulf:#173F63;--land:#2B2A22;--land2:#46432F;--ok:#5FD39A;--bad:#F08A80;--shadow:0 6px 22px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bd);font-weight:600;font-size:19px;line-height:1.85}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:1000px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{font-family:var(--hd);font-weight:800;font-size:1.15rem;color:var(--teal);line-height:1.3}
+.brand small{display:block;font-weight:500;font-size:.72rem;color:var(--ink2)}
+.sig{direction:ltr;display:inline-flex;align-items:center;gap:10px;line-height:1}
+.sig-name{font-family:"Pinyon Script",cursive;font-size:1.3rem;background:linear-gradient(90deg,#0F8B8D,#1F6F96);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sig-div{width:1px;height:24px;background:#8CC9C4}
+.sig-lab{font-family:"Montserrat",sans-serif;font-weight:600;font-size:.5rem;letter-spacing:.2em;color:#2D5961;text-transform:uppercase}
+@media (prefers-color-scheme:dark){.sig-name{background:linear-gradient(90deg,#7FF0DD,#9CCBFF);-webkit-background-clip:text;background-clip:text}.sig-lab{color:#D5F1EC}.sig-div{background:#5FB8B0}}
+.steps{max-width:1000px;margin:auto;padding:0 12px 10px;display:flex;gap:6px;justify-content:space-between}
+.stp{flex:1;min-width:0;background:none;border:0;padding:4px 2px;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px}
+.stp b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-family:var(--hd);font-size:.95rem;background:var(--card);transition:.25s}
+.stp span{font-size:.72rem;line-height:1.3;text-align:center;font-family:var(--hd);font-weight:500}
+.stp.done b{background:var(--teal);border-color:var(--teal);color:#fff}
+.stp.on b{background:var(--orange);border-color:var(--orange);color:#fff;transform:scale(1.12)}
+.stp.on{color:var(--ink)}
+@media (max-width:560px){.stp span{display:none}}
+main{max-width:1000px;margin:auto;padding:18px 16px 40px}
+.step{display:none;animation:rise .45s var(--e,ease) both}
+.step.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:var(--hd);margin:0;line-height:1.5;color:var(--teal)}
+h2{font-size:1.65rem;font-weight:800}
+h3{font-size:1.15rem;font-weight:700}
+.lead{color:var(--ink2);margin:.2rem 0 1rem;font-size:1.05rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+.tint{background:var(--tint);border-color:transparent;box-shadow:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.map{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--land)}
+.map .land{fill:var(--land)}
+.map .sea-r{fill:var(--sea-red);stroke:var(--teal);stroke-width:1.5;stroke-dasharray:5 4}
+.map .sea-g{fill:var(--sea-gulf);stroke:var(--teal);stroke-width:1.5;stroke-dasharray:5 4}
+.map text{font-family:var(--hd);fill:var(--ink)}
+.map .big{font-size:34px;font-weight:800;fill:var(--land2);opacity:.9}
+.map .sea-t{font-size:27px;font-weight:700;fill:var(--teal2)}
+.map .city{font-size:21px;fill:var(--ink2);font-weight:500}
+.dot{fill:var(--teal);opacity:.55}
+.mk{cursor:pointer}
+.mk .core{fill:var(--orange);stroke:#fff;stroke-width:2.5}
+.mk .ring{fill:none;stroke:var(--orange);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
+.mk.seen .core{fill:var(--teal)}
+.mk.seen .ring{animation:none;opacity:0}
+.mk .lab{font-size:24px;font-weight:700;opacity:0;transition:.3s;paint-order:stroke;stroke:var(--card);stroke-width:6px}
+.mk.seen .lab{opacity:1}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.mk:focus-visible .core{stroke:var(--ink);stroke-width:3}
+.stat{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{font-family:var(--hd);font-weight:800;font-size:3.3rem;color:var(--orange);line-height:1.1}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:.6rem 0 0}
+.lg{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sw{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--teal)}
+.panel{min-height:150px}
+.panel h3{margin-bottom:.2rem}
+.tag{display:inline-block;background:var(--tint);color:var(--teal2);border-radius:999px;padding:0 12px;font-family:var(--hd);font-size:.8rem;font-weight:700}
+ul.clean{margin:.5rem 0 0;padding:0;list-style:none}
+ul.clean li{padding:6px 0 6px 0;display:flex;gap:10px;align-items:flex-start}
+ul.clean li::before{content:"";flex:none;width:9px;height:9px;margin-top:.8em;border-radius:50%;background:var(--teal)}
+.btn{min-height:48px;padding:6px 22px;border-radius:14px;border:2px solid var(--teal);background:var(--card);color:var(--teal);font-family:var(--hd);font-weight:700;font-size:1rem;transition:.2s}
+.btn:hover{background:var(--tint)}
+.btn.main{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.main:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:.8rem 0}
+.chip{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:4px 16px;font-family:var(--hd);font-weight:500;font-size:.98rem}
+.chip.sel{border-color:var(--teal);background:var(--tint)}
+.chip.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.chip.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.msg{margin-top:.6rem;font-family:var(--hd);font-weight:700;font-size:1rem}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:.6rem}
+.mo{text-align:center;border-radius:10px;padding:2px 0;background:var(--tint);font-family:var(--hd);font-size:.82rem;font-weight:500;color:var(--ink2)}
+.mo.hot{background:var(--teal);color:#fff;font-weight:700}
+.q{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border:0}
+.q .ans{display:flex;gap:8px}
+.q .ans .chip{min-height:44px;font-size:.9rem;padding:2px 12px}
+@media (max-width:560px){.q{grid-template-columns:1fr}}
+.band{margin-top:20px;background:var(--teal);color:#fff;border-radius:18px;padding:18px 22px}
+.band h3{color:#fff}
+.band p{margin:.3rem 0 0}
+.fish{animation:swim 7s linear infinite}
+@keyframes swim{from{transform:translateX(-80px)}to{transform:translateX(520px)}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+footer{max-width:1000px;margin:auto;padding:10px 16px 28px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink2);font-size:.82rem;border-top:1px solid var(--line)}
+footer .sig-name{font-size:1.05rem}
+.note{font-size:.8rem;color:var(--ink2);margin:.4rem 0 0;font-family:var(--hd);font-weight:500}
+</style>
+<style>.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:760px){.grid3{grid-template-columns:1fr}}.q .ans{flex-wrap:wrap}.ico{width:64px;height:64px;display:block;margin:0 auto 6px}.tile{text-align:center;cursor:pointer;border:2px solid var(--line);border-radius:16px;background:var(--card);padding:10px 6px;font-family:var(--hd);font-weight:700;color:var(--ink)}.tile.sel{border-color:var(--teal);background:var(--tint)}</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">رحلة الموارد والاستهلاك<small>الدراسات الاجتماعية — الصف الرابع — الدرس الخامس عشر</small></div>
+    <div class="sig" aria-label="teacher abdullah — Design and Programming"><span class="sig-name">teacher abdullah</span><span class="sig-div"></span><span class="sig-lab">Design<br>&amp; Programming</span></div>
+  </div>
+  <nav class="steps" id="steps" aria-label="محطات الرحلة"></nav>
+</header>
+<main>
+<section class="step on" data-i="0">
+  <h2>المحطة الأولى: الموارد</h2>
+  <p class="lead"><b>الموارد:</b> هي الأشياء التي يعتمد عليها الإنتاج. وهي ثلاثة أنواع.</p>
+  <div class="grid3">
+    <div class="card"><h3>١- الموارد البشرية</h3><p style="margin:.2rem 0">الناس الذين يعملون، وهم المحرك الأساس للعمل وإنتاج السلع والخدمات.</p><span class="tag">عمال البناء، الأطباء، المعلمون</span></div>
+    <div class="card"><h3>٢- الموارد الطبيعية</h3><p style="margin:.2rem 0">الأشياء التي يحصل عليها الإنسان من البيئة الطبيعية لتلبية احتياجاته.</p><span class="tag">النفط، المعادن، المياه، الأشجار، التربة</span></div>
+    <div class="card"><h3>٣- رأس المال</h3><p style="margin:.2rem 0">أموال وإمكانات أخرى يستعملها الإنسان في الإنتاج.</p><span class="tag">المصانع، المعدات، الأموال</span></div>
+  </div>
+  <div class="card tint" style="margin-top:16px"><h3>جرّب: صنّف المورد</h3><div id="q1"></div></div>
+</section>
+
+<section class="step" data-i="1">
+  <h2>المحطة الثانية: الطاقة</h2>
+  <p class="lead"><b>الطاقة:</b> هي قدرة المواد على تحريك الآلات والمعدات. المس كل نوع من أنواعها.</p>
+  <div class="grid2" style="grid-template-columns:repeat(4,1fr)" id="en"></div>
+  <div class="card tint" style="margin-top:16px"><h3 id="enT">اختر نوعًا من الطاقة</h3><p id="enP" style="margin:.2rem 0 0" aria-live="polite">من أنواع الطاقة: الحرارية، والرياح، والذرية، والشمسية.</p></div>
+</section>
+
+<section class="step" data-i="2">
+  <h2>المحطة الثالثة: المنتج والمستهلك</h2>
+  <div class="grid2">
+    <div class="card"><h3>المنتج</h3><p style="margin:.2rem 0">الشخص الذي يصنع البضائع أو يزرع الأرض أو يوفر الخدمات.</p><span class="tag">عمال المصانع، المعلمون، الأطباء، المزارعون</span></div>
+    <div class="card"><h3>المستهلك</h3><p style="margin:.2rem 0">الشخص الذي يستعمل السلع والخدمات ويستفيد منها.</p><span class="tag">مثل من يشتري شيئًا من متجر</span></div>
+  </div>
+  <div class="card tint" style="margin-top:16px"><h3>جرّب: منتج أم مستهلك؟</h3><div id="q3"></div></div>
+</section>
+
+<section class="step" data-i="3">
+  <h2>المحطة الرابعة: الادخار</h2>
+  <p class="lead"><b>الادخار:</b> هو تخصيص جزء من المال وحفظه لتلبية الاحتياجات في المستقبل.</p>
+  <div class="grid2">
+    <div class="card" style="text-align:center">
+      <svg viewBox="0 0 240 230" class="map" style="max-width:240px;margin:auto;box-shadow:none;border:0;background:transparent" role="img" aria-label="حصالة تمتلئ كلما ادخرت">
+        <rect x="50" y="30" width="140" height="170" rx="26" style="fill:var(--tint);stroke:var(--teal);stroke-width:4"/>
+        <clipPath id="jc"><rect x="54" y="34" width="132" height="162" rx="22"/></clipPath>
+        <rect id="fill" x="54" y="196" width="132" height="0" clip-path="url(#jc)" style="fill:var(--orange)"/>
+        <rect x="90" y="18" width="60" height="14" rx="7" style="fill:var(--teal)"/>
+        <text id="jt" x="120" y="124" text-anchor="middle" style="font-size:34px;font-weight:800;fill:var(--ink)">٠</text>
+      </svg>
+      <button class="btn main" id="sv">أدّخر ٥ ريالات</button>
+      <p class="note">مثال توضيحي: هدفك شراء شيء تحتاجه بعد أسابيع، ومقدارها ٥٠ ريالًا.</p>
+    </div>
+    <div class="card tint">
+      <h3>ماذا تفعل؟</h3>
+      <p style="margin:.2rem 0">تحتاج إلى حقيبة جديدة بعد شهرين، وعندك مصروف أسبوعي.</p>
+      <div class="chips" id="sav"></div><div class="msg" id="savM" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="step" data-i="4">
+  <h2>المحطة الخامسة: ترشيد الاستهلاك</h2>
+  <p class="lead"><b>ترشيد الاستهلاك:</b> هو استعمال الموارد والأموال استعمالًا معتدلًا. اختر التصرفات الصحيحة، وعليك أن تجد ثلاثة.</p>
+  <div class="card">
+    <div class="chips" id="rs" role="group" aria-label="تصرفات"></div>
+    <button class="btn main" id="chk5">تحقق</button>
+    <div class="msg" id="msg5" aria-live="polite"></div>
+  </div>
+  <div class="card tint" style="margin-top:16px"><h3>لماذا؟</h3><p style="margin:.2rem 0 0">إطفاء الأجهزة وإغلاق الحنفيات يجنّبان ارتفاع تكلفة الكهرباء والمياه، واختيار الأسعار المعتدلة يحفظ الأموال.</p></div>
+</section>
+
+<section class="step" data-i="5">
+  <h2>المحطة السادسة: التحدي</h2>
+  <p class="lead">الحكم على كل عبارة: صح أم خطأ؟</p>
+  <div class="card" id="quiz"></div>
+  <div class="band" id="final" style="display:none" aria-live="polite">
+    <h3 id="finalT">أحسنت</h3><p id="finalP"></p>
+    <button class="btn" id="again" style="margin-top:12px">أعد الرحلة</button>
+  </div>
+</section>
+
+<div class="nav"><button class="btn" id="prev">السابق</button><button class="btn main" id="next">ابدأ الرحلة</button></div>
+</main>
+<footer>
+  <span>مواد الدرس من كتاب الدراسات الاجتماعية، الصف الرابع، الوحدة الرابعة.</span>
+  <span class="sig" aria-label="teacher abdullah — Design and Programming"><span class="sig-name">teacher abdullah</span><span class="sig-div" style="height:18px"></span><span class="sig-lab">Design<br>&amp; Programming</span></span>
+</footer>
+<script>
+(function(){
+var AR='٠١٢٣٤٥٦٧٨٩',ar=function(n){return String(n).replace(/\d/g,function(d){return AR[d]})};
+var $=function(s){return document.querySelector(s)};
+var TITLES=['الموارد','الطاقة','المنتج','الادخار','الترشيد','التحدي'];
+var cur=0,visited={0:1};
+var nav=$('#steps');
+TITLES.forEach(function(t,i){var b=document.createElement('button');b.className='stp';b.innerHTML='<b>'+ar(i+1)+'</b><span>'+t+'</span>';b.setAttribute('aria-label','المحطة '+ar(i+1)+': '+t);b.onclick=function(){go(i)};nav.appendChild(b)});
+function go(i){cur=Math.max(0,Math.min(5,i));visited[cur]=1;
+ document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('on',+s.dataset.i===cur)});
+ document.querySelectorAll('.stp').forEach(function(b,k){b.classList.toggle('on',k===cur);b.classList.toggle('done',k!==cur&&visited[k])});
+ $('#prev').style.visibility=cur===0?'hidden':'visible';$('#next').style.display=cur===5?'none':'';$('#next').textContent=cur===0?'ابدأ الرحلة':'التالي';
+ window.scrollTo({top:0,behavior:'smooth'})}
+$('#prev').onclick=function(){go(cur-1)};$('#next').onclick=function(){go(cur+1)};
+function chip(txt){var c=document.createElement('button');c.className='chip';c.textContent=txt;return c}
+function rows(box,items,opts,tail){var h='';items.forEach(function(it,i){h+='<div class="q"><span>'+it[0]+'</span><span class="ans">'+opts.map(function(o,k){return '<button class="chip" data-i="'+i+'" data-k="'+k+'">'+o+'</button>'}).join('')+'</span></div>'});
+ h+='<div class="msg ok" data-t></div>';box.innerHTML=h;var done=0;
+ box.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,k=+b.dataset.k;var ok=items[i][1]===k;if(!ok){b.classList.add('bad');setTimeout(function(){b.classList.remove('bad')},600);return}
+  b.classList.add('ok');box.querySelectorAll('.chip[data-i="'+i+'"]').forEach(function(p){p.disabled=true});done++;if(done===items.length)box.querySelector('[data-t]').textContent=tail}})}
+/* ١ */
+rows($('#q1'),[['عمال البناء',0],['المياه',1],['المصانع',2],['الأطباء',0],['النفط',1],['المعدات',2]],['بشرية','طبيعية','رأس مال'],'أحسنت! صنفت كل الموارد بشكل صحيح.');
+/* ٢ */
+var EN=[['حرارية','طاقة حرارية: نوع من أنواع الطاقة تحرّك الآلات والمعدات.','M32 6c4 12 16 18 16 34a16 16 0 0 1-32 0c0-9 4-13 7-21 3 5 5 8 9-13z'],['الرياح','طاقة الرياح: تحرّك الآلات والمعدات بقوة الهواء.','M32 10v46M32 30L10 14M32 30l22-16M32 30l4 24'],['ذرية','طاقة ذرية: نوع من أنواع الطاقة تأتي من الذرات.','<circle cx="32" cy="32" r="4"/><ellipse cx="32" cy="32" rx="24" ry="9"/><ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(120 32 32)"/>'],['شمسية','طاقة شمسية: نوع من أنواع الطاقة تأتي من الشمس.','M32 32m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M32 6v10M32 48v10M6 32h10M48 32h10M14 14l7 7M43 43l7 7M50 14l-7 7M21 43l-7 7']];
+EN.forEach(function(e){var b=document.createElement('button');b.className='tile';b.innerHTML='<svg class="ico" viewBox="0 0 64 64" fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">'+(e[2].charAt(0)==='<'?e[2]:'<path d="'+e[2]+'"/>')+'</svg>'+e[0];b.onclick=function(){document.querySelectorAll('.tile').forEach(function(z){z.classList.remove('sel')});b.classList.add('sel');$('#enT').textContent='الطاقة '+e[0];$('#enP').textContent=e[1]};$('#en').appendChild(b)});
+/* ٣ */
+rows($('#q3'),[['المزارع',0],['المعلم',0],['من يشتري حاجته من المتجر',1],['عامل المصنع',0],['من يستفيد من الخدمات الصحية',1]],['منتج','مستهلك'],'ممتاز! عرفت المنتج والمستهلك.');
+/* ٤ */
+var sv=0;$('#sv').onclick=function(){if(sv>=50)return;sv+=5;var h=162*sv/50;var f=$('#fill');f.setAttribute('y',196-h);f.setAttribute('height',h);$('#jt').textContent=ar(sv);if(sv>=50){$('#sv').textContent='اكتمل الهدف';$('#sv').disabled=true}};
+[['أدخر جزءًا من مصروفي كل أسبوع',1],['أصرف كل مصروفي فورًا',0]].forEach(function(o){var c=chip(o[0]);c.onclick=function(){c.classList.add(o[1]?'ok':'bad');var m=$('#savM');m.className='msg '+(o[1]?'ok':'bad');m.textContent=o[1]?'صحيح: الادخار يحفظ المال لتلبية احتياجات المستقبل.':'فكّر: كيف ستشتري الحقيبة بعد شهرين؟'};$('#sav').appendChild(c)});
+/* ٥ */
+var RS=[['أطفئ الأجهزة التي لا أحتاج إليها',1],['أترك الحنفية مفتوحة',0],['أغلق الحنفية عند الانتهاء مباشرة',1],['أختار الأشياء ذات الأسعار المعتدلة',1],['أشتري كل ما أراه',0]];
+var bsel={},bw=$('#rs');
+RS.forEach(function(b,i){var c=chip(b[0]);c.onclick=function(){bsel[i]=!bsel[i];c.classList.toggle('sel',bsel[i]);c.classList.remove('ok','bad');$('#msg5').textContent=''};bw.appendChild(c)});
+$('#chk5').onclick=function(){var g=0,w=0;RS.forEach(function(b,i){var c=bw.children[i];c.classList.remove('ok','bad');if(bsel[i]){if(b[1]){g++;c.classList.add('ok')}else{w++;c.classList.add('bad')}}});var m=$('#msg5');
+ if(g===3&&!w){m.className='msg ok';m.textContent='ممتاز، هذه صور الترشيد الثلاث.'}else{m.className='msg bad';m.textContent='اخترت '+ar(g)+' صحيحة'+(w?' و'+ar(w)+' غير صحيحة':'')+'. أعد المحاولة.'}};
+/* ٦ */
+var Q=[['الموارد هي الأشياء التي يعتمد عليها الإنتاج.',1],['المياه من الموارد البشرية.',0],['الادخار هو تخصيص جزء من المال وحفظه للمستقبل.',1],['المستهلك هو الشخص الذي يصنع البضائع.',0],['من صور الترشيد إطفاء الأجهزة التي لا نحتاج إليها.',1]];
+var qa={};
+function renderQuiz(){var h='';Q.forEach(function(q,i){h+='<div class="q"><span>'+ar(i+1)+'. '+q[0]+'</span><span class="ans"><button class="chip" data-q="'+i+'" data-a="1">صح</button><button class="chip" data-q="'+i+'" data-a="0">خطأ</button></span></div>'});
+ $('#quiz').innerHTML=h;$('#final').style.display='none';
+ $('#quiz').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){var i=+b.dataset.q;if(qa[i]!==undefined)return;var ok=(+b.dataset.a===Q[i][1]);qa[i]=ok;b.classList.add(ok?'ok':'bad');if(!ok)$('#quiz').querySelector('.chip[data-q="'+i+'"][data-a="'+Q[i][1]+'"]').classList.add('ok');$('#quiz').querySelectorAll('.chip[data-q="'+i+'"]').forEach(function(p){p.disabled=true});fin()}})}
+function fin(){if(Object.keys(qa).length<5)return;var sc=Object.keys(qa).filter(function(k){return qa[k]}).length;
+ $('#finalT').textContent='نتيجتك: '+ar(sc)+' من ٥';
+ $('#finalP').textContent=sc===5?'ممتاز! أنت مستهلك واعٍ. استعمل الموارد باعتدال وادّخر لمستقبلك.':sc>=3?'أحسنت. راجع ما أخطأت فيه ثم أعد الرحلة.':'لا بأس، أعد الرحلة وركّز في كل محطة.';
+ $('#final').style.display='block';$('#final').scrollIntoView({behavior:'smooth',block:'center'})}
+renderQuiz();
+$('#again').onclick=function(){qa={};visited={0:1};renderQuiz();go(0)};
+go(0);
+})();
+</script>
+</body>
+</html>
