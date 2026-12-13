@@ -70,7 +70,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <section id="setup" class="wrap" style="gap:16px">
   <header>
     <h1>جدول الضرب</h1>
-    <p class="lead">٣٠ سؤالًا من جدول الضرب كاملًا، من ١ إلى ١٢. اكتب الإجابة ثم اضغط «تأكيد». السؤال الذي تخطئ فيه سيعود إليك حتى تحفظه.</p>
+    <p class="lead">٣٠ سؤالًا من جدول الضرب كاملًا، من ٢ إلى ٩. اكتب الإجابة ثم اضغط «تأكيد». السؤال الذي تخطئ فيه سيعود إليك حتى تحفظه.</p>
   </header>
   <button id="start" class="go" type="button">ابدأ الأسئلة</button>
   <button id="weak" type="button" hidden></button>
@@ -140,7 +140,7 @@ function show(id){['setup','quiz','result'].forEach(function(s){$(s).hidden=(s!=
 
 /* بدء الجلسة */
 function poolAll(){
-  var p=[];for(var t=1;t<=12;t++)for(var m=1;m<=12;m++)p.push({a:t,b:m});
+  var p=[];for(var t=2;t<=9;t++)for(var m=2;m<=9;m++)p.push({a:t,b:m});
   return shuffle(p).slice(0,N);
 }
 function begin(pool){
