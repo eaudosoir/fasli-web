@@ -85,15 +85,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   </div>
 
   <div class="card">
-    <h2>٢. طريقة الإجابة</h2>
-    <div class="row" id="modes" role="group" aria-label="طريقة الإجابة">
-      <button type="button" data-mode="choice" aria-pressed="true">اختيار من أربع إجابات (أسهل)</button>
-      <button type="button" data-mode="type" aria-pressed="false">اكتب الإجابة بنفسك</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>٣. عدد الأسئلة</h2>
+    <h2>٢. عدد الأسئلة</h2>
     <div class="row" id="counts" role="group" aria-label="عدد الأسئلة">
       <button type="button" data-n="10" aria-pressed="true">١٠ أسئلة</button>
       <button type="button" data-n="20" aria-pressed="false">٢٠ سؤالًا</button>
@@ -120,7 +112,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <div class="eq" dir="rtl"><span id="qa"></span><span>×</span><span id="qb"></span><span>=</span><span id="qans" class="ans">؟</span></div>
     <div class="fb" id="fb" aria-live="polite"></div>
   </div>
-  <div class="opts" id="opts"></div>
+  <div class="opts" id="opts" hidden></div>
   <div class="pad" id="pad" hidden></div>
   <button id="next" class="go" type="button" hidden>التالي</button>
 </section>
@@ -150,7 +142,7 @@ function ar(n){return String(n).replace(/\d/g,function(d){return AR[+d]})}
 function $(id){return document.getElementById(id)}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 
-var sel={},mode='choice',count=10,queue=[],total=0,first=0,cur=null,locked=false,typed='',missed={},lastPool=[];
+var sel={},mode='type',count=10,queue=[],total=0,first=0,cur=null,locked=false,typed='',missed={},lastPool=[];
 var KEY='mt-weak-v1';
 
 function loadWeak(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
@@ -194,7 +186,6 @@ function pressGroup(id,attr,fn){
     fn(b.getAttribute(attr));
   });
 }
-pressGroup('modes','data-mode',function(v){mode=v});
 pressGroup('counts','data-n',function(v){count=+v});
 
 function show(id){['setup','quiz','result'].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo(0,0)}
