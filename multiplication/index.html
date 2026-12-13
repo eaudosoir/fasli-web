@@ -127,6 +127,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <h2>أسئلة تحتاج مراجعة</h2>
     <div class="chips" id="missedlist"></div>
   </div>
+  <div class="card">
+    <h2>أرسل النتيجة لوالدك</h2>
+    <textarea id="rtxt" readonly rows="4" aria-label="نص النتيجة" style="width:100%;font-family:inherit;font-weight:700;font-size:20px;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:14px;padding:10px;resize:none"></textarea>
+    <button id="copy" type="button" style="width:100%;margin-top:10px">انسخ النتيجة</button>
+    <p id="copymsg" style="margin:6px 0 0;font-size:19px" aria-live="polite"></p>
+  </div>
   <button id="retry" class="go" type="button" hidden>أعد الأسئلة التي أخطأت فيها</button>
   <button id="again" type="button">ابدأ من جديد بنفس الاختيار</button>
   <button id="home" type="button" class="ghost">العودة إلى الاختيار</button>
@@ -283,8 +289,22 @@ function finish(){
   var keys=Object.keys(missed),mc=$('missedcard'),ml=$('missedlist');ml.innerHTML='';
   mc.hidden=!keys.length;$('retry').hidden=!keys.length;
   keys.forEach(function(k){var q=k.split(',').map(Number);var s=document.createElement('span');s.textContent=ar(q[0])+' × '+ar(q[1])+' = '+ar(q[0]*q[1]);ml.appendChild(s)});
+  var d=new Date(),ds=ar(d.getDate())+'/'+ar(d.getMonth()+1)+'/'+ar(d.getFullYear());
+  var tabs=selected().length?selected().map(ar).join('، '):'أسئلة المراجعة';
+  var lines=['نتيجة جدول الضرب - '+ds,'الجداول: '+tabs,'أجبت من المحاولة الأولى على '+ar(first)+' من '+ar(total)+' سؤالًا.'];
+  lines.push(keys.length?'أخطأت في: '+keys.map(function(k){var q=k.split(',').map(Number);return ar(q[0])+' × '+ar(q[1])}).join('، '):'لم أخطئ في أي سؤال.');
+  $('rtxt').value=lines.join('\n');$('copymsg').textContent='';
   show('result');
 }
+$('copy').addEventListener('click',function(){
+  var t=$('rtxt'),msg=$('copymsg');t.focus();t.select();
+  function manual(){msg.textContent='حدّدنا النص لك، اضغط مطولًا على النص ثم اختر «نسخ».'}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){msg.textContent='تم النسخ، الصقه في رسالة وأرسله.'},manual)}
+    else if(document.execCommand&&document.execCommand('copy')){msg.textContent='تم النسخ، الصقه في رسالة وأرسله.'}
+    else manual();
+  }catch(e){manual()}
+});
 $('retry').addEventListener('click',function(){
   var p=Object.keys(missed).map(function(k){var q=k.split(',');return{a:+q[0],b:+q[1]}});
   if(p.length)begin(p);
