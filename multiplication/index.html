@@ -70,36 +70,10 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <section id="setup" class="wrap" style="gap:16px">
   <header>
     <h1>جدول الضرب</h1>
-    <p class="lead">اختر الجدول الذي تريد التدرّب عليه، وجاوب خطوة بخطوة. السؤال الذي تخطئ فيه سيعود إليك حتى تحفظه.</p>
+    <p class="lead">٣٠ سؤالًا من جدول الضرب كاملًا، من ١ إلى ١٢. اكتب الإجابة ثم اضغط «تأكيد». السؤال الذي تخطئ فيه سيعود إليك حتى تحفظه.</p>
   </header>
-
-  <div class="card">
-    <h2>١. اختر الجداول</h2>
-    <div class="grid" id="tables" role="group" aria-label="الجداول"></div>
-    <div class="row" style="margin-top:10px">
-      <button id="all" type="button">كل الجداول</button>
-      <button id="clear" type="button" class="ghost">مسح الاختيار</button>
-      <button id="showref" type="button" class="ghost" aria-expanded="false">اعرض الجدول أولًا</button>
-    </div>
-    <div class="ref" id="ref"></div>
-  </div>
-
-  <div class="card">
-    <h2>٢. عدد الأسئلة</h2>
-    <div class="row" id="counts" role="group" aria-label="عدد الأسئلة">
-      <button type="button" data-n="10" aria-pressed="true">١٠ أسئلة</button>
-      <button type="button" data-n="20" aria-pressed="false">٢٠ سؤالًا</button>
-      <button type="button" data-n="0" aria-pressed="false">كل أسئلة الجداول</button>
-    </div>
-  </div>
-
-  <button id="start" class="go" type="button" disabled>ابدأ الأسئلة</button>
+  <button id="start" class="go" type="button">ابدأ الأسئلة</button>
   <button id="weak" type="button" hidden></button>
-
-  <div class="band">
-    <h2>نصيحة للحفظ</h2>
-    <p style="margin:0">ابدأ بجدول واحد فقط، ٥ إلى ١٠ دقائق كل يوم أفضل من ساعة في يوم واحد. ابدأ بجداول ١ و٢ و٥ و١٠، ثم أضف جدولًا جديدًا كلما أتقن الطفل السابق.</p>
-  </div>
 </section>
 
 <section id="quiz" class="wrap" style="gap:16px" hidden>
@@ -148,7 +122,7 @@ function ar(n){return String(n).replace(/\d/g,function(d){return AR[+d]})}
 function $(id){return document.getElementById(id)}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 
-var sel={},mode='type',count=10,queue=[],total=0,first=0,cur=null,locked=false,typed='',missed={},lastPool=[];
+var mode='type',N=30,review=false,queue=[],total=0,first=0,cur=null,locked=false,typed='',missed={},lastPool=[];
 var KEY='mt-weak-v1';
 
 function loadWeak(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
@@ -157,49 +131,17 @@ function weakAdd(k){var w=loadWeak();if(w.indexOf(k)<0){w.push(k);saveWeak(w)}}
 function weakDel(k){var w=loadWeak().filter(function(x){return x!==k});saveWeak(w)}
 
 /* الإعداد */
-var tb=$('tables');
-for(var t=1;t<=12;t++){(function(t){var b=document.createElement('button');b.type='button';b.textContent=ar(t);b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','جدول '+ar(t));b.addEventListener('click',function(){if(sel[t]){delete sel[t]}else{sel[t]=1}refresh()});tb.appendChild(b)})(t)}
-function selected(){return Object.keys(sel).map(Number).sort(function(a,b){return a-b})}
 function refresh(){
-  var s=selected();
-  Array.prototype.forEach.call(tb.children,function(b,i){b.setAttribute('aria-pressed',sel[i+1]?'true':'false')});
-  $('start').disabled=!s.length;
-  buildRef();
   var w=loadWeak(),wb=$('weak');
   if(w.length){wb.hidden=false;wb.textContent='راجع الأسئلة التي أخطأت فيها سابقًا ('+ar(w.length)+')'}else{wb.hidden=true}
 }
-function buildRef(){
-  var r=$('ref');r.innerHTML='';
-  selected().forEach(function(t){
-    var d=document.createElement('div');var h=document.createElement('b');h.textContent='جدول '+ar(t);d.appendChild(h);
-    for(var m=1;m<=12;m++){var sp=document.createElement('span');sp.textContent=ar(t)+' × '+ar(m)+' = '+ar(t*m);d.appendChild(sp)}
-    r.appendChild(d)
-  });
-}
-$('all').addEventListener('click',function(){for(var t=1;t<=12;t++)sel[t]=1;refresh()});
-$('clear').addEventListener('click',function(){sel={};refresh()});
-$('showref').addEventListener('click',function(){
-  var r=$('ref'),open=!r.classList.contains('open');
-  if(open&&!selected().length){return}
-  r.classList.toggle('open',open);this.setAttribute('aria-expanded',open);
-  this.textContent=open?'أخفِ الجدول':'اعرض الجدول أولًا';
-});
-function pressGroup(id,attr,fn){
-  var g=$(id);
-  g.addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;
-    Array.prototype.forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    fn(b.getAttribute(attr));
-  });
-}
-pressGroup('counts','data-n',function(v){count=+v});
 
 function show(id){['setup','quiz','result'].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo(0,0)}
 
 /* بدء الجلسة */
-function poolFromTables(){
-  var p=[];selected().forEach(function(t){for(var m=1;m<=12;m++)p.push({a:t,b:m})});
-  p=shuffle(p);if(count>0&&count<p.length)p=p.slice(0,count);return p;
+function poolAll(){
+  var p=[];for(var t=1;t<=12;t++)for(var m=1;m<=12;m++)p.push({a:t,b:m});
+  return shuffle(p).slice(0,N);
 }
 function begin(pool){
   lastPool=pool.map(function(x){return{a:x.a,b:x.b}});
@@ -208,10 +150,10 @@ function begin(pool){
   $('opts').hidden=(mode!=='choice');$('pad').hidden=(mode!=='type');
   show('quiz');showQ();
 }
-$('start').addEventListener('click',function(){begin(poolFromTables())});
+$('start').addEventListener('click',function(){review=false;begin(poolAll())});
 $('weak').addEventListener('click',function(){
   var p=loadWeak().map(function(k){var q=k.split(',');return{a:+q[0],b:+q[1]}});
-  if(p.length)begin(p);
+  if(p.length){review=true;begin(p)}
 });
 
 /* الأسئلة */
@@ -290,8 +232,8 @@ function finish(){
   mc.hidden=!keys.length;$('retry').hidden=!keys.length;
   keys.forEach(function(k){var q=k.split(',').map(Number);var s=document.createElement('span');s.textContent=ar(q[0])+' × '+ar(q[1])+' = '+ar(q[0]*q[1]);ml.appendChild(s)});
   var d=new Date(),ds=ar(d.getDate())+'/'+ar(d.getMonth()+1)+'/'+ar(d.getFullYear());
-  var tabs=selected().length?selected().map(ar).join('، '):'أسئلة المراجعة';
-  var lines=['نتيجة جدول الضرب - '+ds,'الجداول: '+tabs,'أجبت من المحاولة الأولى على '+ar(first)+' من '+ar(total)+' سؤالًا.'];
+  var tabs=review?'أسئلة المراجعة':'جدول الضرب كاملًا';
+  var lines=['نتيجة جدول الضرب - '+ds,'الاختبار: '+tabs,'أجبت من المحاولة الأولى على '+ar(first)+' من '+ar(total)+' سؤالًا.'];
   lines.push(keys.length?'أخطأت في: '+keys.map(function(k){var q=k.split(',').map(Number);return ar(q[0])+' × '+ar(q[1])}).join('، '):'لم أخطئ في أي سؤال.');
   $('rtxt').value=lines.join('\n');$('copymsg').textContent='';
   show('result');
@@ -307,9 +249,9 @@ $('copy').addEventListener('click',function(){
 });
 $('retry').addEventListener('click',function(){
   var p=Object.keys(missed).map(function(k){var q=k.split(',');return{a:+q[0],b:+q[1]}});
-  if(p.length)begin(p);
+  if(p.length){review=true;begin(p)}
 });
-$('again').addEventListener('click',function(){begin(selected().length?poolFromTables():lastPool)});
+$('again').addEventListener('click',function(){review=false;begin(poolAll())});
 $('home').addEventListener('click',function(){show('setup');refresh()});
 
 refresh();
